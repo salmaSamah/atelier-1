@@ -1,0 +1,172 @@
+/*Exercice 1*/
+
+char c = '\x01' ;  /*\x01 en  decimal est 1 */ 
+short int p = 10 ; 
+
+     /*1-   p + 3   =  13        */
+
+     /*2-   c + 1   =  2         */    
+
+     /*3-   p + c   =  11        */    
+
+     /*4-   3 * p + 5 * c = 35   */   
+
+
+ /*Exercice 2*/
+ char c = '\x05' ; /* \x05 en  decimal est 5 */
+ int n = 5 ;
+ long p = 1000 ;
+ float x = 1.25 ;
+ double z = 5.5 ;
+
+    /*1-    n + c + p      = 1010        */
+
+    /*2-    2 * x + c      = 7.25        */
+
+    /*3-    (char) n + c   =  10         */
+
+    /*4-    (float) z + n / 2 =  7.5     */   /*n(int) d'ou 5/2 = 2 n'est pas 2.5*/
+
+
+ /*Exercice 3*/
+
+ int n = 5, p = 9 ;
+ int q ;
+ float x ;
+ 
+   /*  q = n < p ;                       1- q = 1   */
+
+   /*  q = n == p ;                      2- q = 0   */
+
+   /*  q = p % n + p > n ;               3- on a p %(modulus) = 4 et la somme a la priorite que >(greater than) d'ou p % n + p = 13 Donc : q = 1  */
+
+   /*  x = p / n ;                       4- x = 1.8  */
+
+   /*  x = (float) p / n ;               5- x = 1.8  */
+
+   /*  x = (p + 0.5) / n ;               6- x = 1.9  */
+
+   /*  x = (int) (p + 0.5) / n ;         7- x = 1    */
+
+   /*  q = n * (p > n ? n : p) ;         8- q = 25   */
+
+   /*  q = n * (p < n ? n : p) ;         9- q = 45   */
+
+
+
+    /*Exercice 4*/
+
+    /* A : i = 1 n = 0
+                                  i = 0   avant incrementation  
+                                                                et  n = i++  Donc  n = 0 
+                                  i = 1   apres incrementation 
+
+    */
+
+    /* B : i = 11 n = 11 
+                                  i = 10  avant incrementation 
+                                                                et n = ++i  Donc  n = 11 
+                                  i = 11  apres incrementation 
+                                  
+    */
+
+      /* C : i = 21 j = 6 n = 120 
+                                      n = i++(i avant incrementation) * ++ j(apres incrementation )
+                                      n = 20 * 6 
+                                      n = 120                           
+                                       
+                                  
+    */
+
+    /* D : i = 18 n = 18   
+                                  n = i += 3                
+                                  n = i + 3           i += 3  ----->   i = i + 3 = 18 
+                                                                                      
+                                  n = 18 
+    
+    */
+
+    /* E : i = 12 j = 4 n = 12
+                                  n = i *= --j  
+                                                       i *= --j  ----->  i = i * --j(j apres décrémentation)
+                                                                         i = 3 * 4 = 12 
+
+                                  n = 12                                        
+    */
+
+ 
+ 
+ 
+ // Exercice 5
+
+#include <iostream>
+using namespace std;
+
+void remplir(int* arr, int n) {
+    for (int i = 0; i < n; i++) {
+        cout << "Entrez une valeur " << i + 1 << " : ";
+        cin >> *(arr + i);  
+    }
+}
+
+void afficher(const int* arr, int n) {
+    cout << "[ ";
+    for (int i = 0; i < n; i++) {
+        cout << *(arr + i) << " ";
+    }
+    cout << "]" << endl;
+}
+
+int& trouverMax(int* arr, int n) {
+    int* M = arr;
+    for (int i = 1; i < n; i++) {
+        if (*(arr + i) > *M) {
+            M = arr + i;
+        }
+    }
+    return *M ; 
+}
+
+void inverser(int* arr, int n) {
+    int* debut = arr;
+    int* fin = arr + n - 1;
+    while (debut < fin) {
+        
+        int temp = *debut;
+        *debut = *fin;
+        *fin = temp;
+
+        debut++;
+        fin--;
+    }
+}
+
+int main() {
+    int n;
+    cout << "Entrez la taille du tableau : ";
+    cin >> n;
+
+    int* arr = new int[n];
+
+    remplir(arr, n);
+
+    cout << "Tableau original : ";
+    afficher(arr, n);
+
+    int& M = trouverMax(arr, n);
+
+    cout << "Maximum trouve : " << M << endl;
+    cout << "Modification du maximum (+100)..." << endl;
+    M =+ 100;
+    cout << "Tableau apres modification du maximum : ";
+    afficher(arr, n);
+
+    inverser(arr, n);
+
+    cout << "Tableau apres inversion : ";
+    afficher(arr, n);
+
+    delete[] arr;
+
+    return 0;
+}
